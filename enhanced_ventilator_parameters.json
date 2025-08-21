@@ -1,0 +1,294 @@
+{
+  "ventilator_parameters": {
+    "basic_parameters": {
+      "tidal_volume_set": {
+        "description": "Set tidal volume delivered per breath",
+        "units": "mL",
+        "adult_range": "6-8 mL/kg PBW",
+        "pediatric_range": "4-8 mL/kg PBW",
+        "clinical_notes": "Lung protective ventilation target"
+      },
+      "tidal_volume_measured": {
+        "description": "Actual tidal volume measured by ventilator",
+        "units": "mL",
+        "monitoring": "Continuous",
+        "clinical_significance": "May differ from set volume due to leaks, compliance changes"
+      },
+      "respiratory_rate": {
+        "description": "Number of breaths per minute",
+        "units": "bpm",
+        "adult_range": "12-20",
+        "pediatric_ranges": {
+          "neonate": "30-40",
+          "infant": "20-30",
+          "child": "15-25",
+          "adolescent": "12-20"
+        }
+      },
+      "fio2": {
+        "description": "Fraction of inspired oxygen",
+        "units": "%",
+        "range": "21-100",
+        "target": "<60% when possible",
+        "clinical_notes": "Minimize to prevent oxygen toxicity"
+      },
+      "peep": {
+        "description": "Positive end-expiratory pressure",
+        "units": "cmH2O",
+        "adult_range": "5-15",
+        "pediatric_range": "3-8",
+        "clinical_notes": "Prevents atelectasis, improves oxygenation"
+      }
+    },
+    "advanced_parameters": {
+      "inspiratory_time": {
+        "description": "Duration of inspiratory phase",
+        "units": "seconds",
+        "adult_range": "0.8-1.5",
+        "pediatric_ranges": {
+          "neonate": "0.3-0.4",
+          "infant": "0.4-0.6",
+          "child": "0.6-0.8",
+          "adolescent": "0.8-1.0"
+        },
+        "clinical_significance": "Affects I:E ratio, oxygenation, auto-PEEP risk"
+      },
+      "expiratory_time": {
+        "description": "Duration of expiratory phase",
+        "units": "seconds",
+        "calculation": "Total cycle time - Inspiratory time",
+        "clinical_significance": "Must be adequate to prevent air trapping"
+      },
+      "ie_ratio": {
+        "description": "Inspiratory to expiratory time ratio",
+        "normal_range": "1:2 to 1:3",
+        "ards_range": "1:1 to 1:1.5 (inverse ratio)",
+        "copd_range": "1:3 to 1:5 (prolonged expiration)",
+        "clinical_significance": "Balance between oxygenation and ventilation"
+      },
+      "auto_peep": {
+        "description": "Intrinsic PEEP from incomplete exhalation",
+        "units": "cmH2O",
+        "normal": "<2 cmH2O",
+        "concerning": ">5 cmH2O",
+        "measurement": "End-expiratory hold maneuver",
+        "clinical_significance": "Indicates air trapping, increases work of breathing"
+      },
+      "inspiratory_flow": {
+        "description": "Peak inspiratory flow rate",
+        "units": "L/min",
+        "adult_range": "40-100",
+        "copd_recommendation": "80-100 L/min",
+        "clinical_significance": "Affects inspiratory time, patient comfort"
+      },
+      "minute_ventilation": {
+        "description": "Total ventilation per minute",
+        "units": "L/min",
+        "calculation": "Tidal Volume \u00d7 Respiratory Rate",
+        "adult_range": "5-10 L/min",
+        "clinical_significance": "Determines CO2 elimination"
+      }
+    },
+    "pressure_parameters": {
+      "peak_inspiratory_pressure": {
+        "description": "Maximum pressure during inspiration",
+        "units": "cmH2O",
+        "adult_limit": "<35 cmH2O",
+        "pediatric_limit": "<30 cmH2O",
+        "clinical_significance": "Risk of barotrauma if too high"
+      },
+      "plateau_pressure": {
+        "description": "End-inspiratory alveolar pressure",
+        "units": "cmH2O",
+        "target": "<30 cmH2O",
+        "measurement": "Inspiratory hold maneuver",
+        "clinical_significance": "Best predictor of alveolar overdistension"
+      },
+      "driving_pressure": {
+        "description": "Plateau pressure minus PEEP",
+        "units": "cmH2O",
+        "target": "<15 cmH2O",
+        "optimal": "<14 cmH2O",
+        "calculation": "Pplat - PEEP",
+        "clinical_significance": "Strong predictor of VILI and mortality"
+      },
+      "mean_airway_pressure": {
+        "description": "Average pressure during respiratory cycle",
+        "units": "cmH2O",
+        "adult_range": "8-20",
+        "clinical_significance": "Correlates with oxygenation, affects hemodynamics"
+      }
+    },
+    "flow_and_volume_monitoring": {
+      "peak_expiratory_flow": {
+        "description": "Maximum flow during expiration",
+        "units": "L/min",
+        "clinical_significance": "Indicates airway resistance, obstruction"
+      },
+      "expiratory_tidal_volume": {
+        "description": "Volume exhaled per breath",
+        "units": "mL",
+        "monitoring": "Breath-by-breath",
+        "clinical_significance": "Should match inspiratory volume (accounting for leaks)"
+      },
+      "leak_percentage": {
+        "description": "Percentage of tidal volume lost to leaks",
+        "units": "%",
+        "acceptable": "<10%",
+        "concerning": ">20%",
+        "clinical_significance": "Affects delivered ventilation"
+      }
+    },
+    "advanced_monitoring": {
+      "p01": {
+        "description": "Airway occlusion pressure at 100ms",
+        "units": "cmH2O",
+        "normal": "<2 cmH2O",
+        "high_drive": ">4 cmH2O",
+        "clinical_significance": "Measures respiratory drive and effort"
+      },
+      "respiratory_system_compliance": {
+        "description": "Lung and chest wall compliance",
+        "units": "mL/cmH2O",
+        "normal_adult": "50-100",
+        "ards_typical": "20-40",
+        "calculation": "Tidal Volume / Driving Pressure",
+        "clinical_significance": "Indicates lung stiffness"
+      },
+      "airway_resistance": {
+        "description": "Resistance to airflow",
+        "units": "cmH2O/L/sec",
+        "normal": "5-10",
+        "elevated": ">15",
+        "clinical_significance": "Indicates airway obstruction"
+      }
+    }
+  },
+  "monitoring_alerts": {
+    "critical_alerts": {
+      "plateau_pressure_high": {
+        "threshold": ">30 cmH2O",
+        "action": "Reduce tidal volume, consider pressure control mode",
+        "risk": "Barotrauma, VILI"
+      },
+      "driving_pressure_high": {
+        "threshold": ">15 cmH2O",
+        "action": "Optimize PEEP, reduce tidal volume",
+        "risk": "Increased mortality, VILI"
+      },
+      "auto_peep_high": {
+        "threshold": ">5 cmH2O",
+        "action": "Increase expiratory time, reduce respiratory rate",
+        "risk": "Hemodynamic compromise, difficult triggering"
+      },
+      "leak_high": {
+        "threshold": ">20%",
+        "action": "Check circuit connections, ETT cuff",
+        "risk": "Inadequate ventilation"
+      }
+    },
+    "warning_alerts": {
+      "tidal_volume_deviation": {
+        "threshold": ">10% difference set vs measured",
+        "action": "Check for leaks, compliance changes",
+        "clinical_significance": "May indicate changing patient condition"
+      },
+      "minute_ventilation_low": {
+        "threshold": "<80% of target",
+        "action": "Assess respiratory rate and tidal volume",
+        "risk": "Hypoventilation, CO2 retention"
+      },
+      "p01_high": {
+        "threshold": ">4 cmH2O",
+        "action": "Assess patient comfort, respiratory drive",
+        "clinical_significance": "High respiratory effort"
+      }
+    }
+  },
+  "mode_parameters": {
+    "VCV": {
+      "set_parameters": [
+        "tidal_volume_set",
+        "respiratory_rate",
+        "inspiratory_flow",
+        "peep",
+        "fio2"
+      ],
+      "measured_parameters": [
+        "tidal_volume_measured",
+        "peak_inspiratory_pressure",
+        "plateau_pressure",
+        "auto_peep",
+        "mean_airway_pressure"
+      ],
+      "calculated_parameters": [
+        "driving_pressure",
+        "compliance",
+        "minute_ventilation",
+        "ie_ratio"
+      ]
+    },
+    "PCV": {
+      "set_parameters": [
+        "inspiratory_pressure",
+        "inspiratory_time",
+        "respiratory_rate",
+        "peep",
+        "fio2"
+      ],
+      "measured_parameters": [
+        "tidal_volume_measured",
+        "peak_inspiratory_pressure",
+        "auto_peep",
+        "mean_airway_pressure"
+      ],
+      "calculated_parameters": [
+        "driving_pressure",
+        "compliance",
+        "minute_ventilation",
+        "ie_ratio"
+      ]
+    },
+    "PSV": {
+      "set_parameters": [
+        "pressure_support",
+        "peep",
+        "fio2"
+      ],
+      "measured_parameters": [
+        "tidal_volume_measured",
+        "respiratory_rate",
+        "peak_inspiratory_pressure",
+        "auto_peep"
+      ],
+      "calculated_parameters": [
+        "minute_ventilation",
+        "p01"
+      ]
+    },
+    "PC-PSV": {
+      "set_parameters": [
+        "inspiratory_pressure",
+        "pressure_support",
+        "respiratory_rate",
+        "inspiratory_time",
+        "peep",
+        "fio2",
+        "trigger_sensitivity"
+      ],
+      "measured_parameters": [
+        "tidal_volume_measured",
+        "peak_inspiratory_pressure",
+        "auto_peep",
+        "mean_airway_pressure",
+        "spontaneous_rate"
+      ],
+      "calculated_parameters": [
+        "driving_pressure",
+        "compliance",
+        "minute_ventilation",
+        "ie_ratio"
+      ]
+    }
+  }
+}

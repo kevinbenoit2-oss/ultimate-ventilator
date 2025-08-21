@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Ventilator Decision Support</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="container">
+                <div class="flex items-center justify-between">
+                    <h1 class="app-title">Clinical Ventilator Decision Support</h1>
+                    <div class="flex items-center gap-16">
+                        <div class="patient-status" id="currentPatientInfo">
+                            <span class="status status--info">No Patient Selected</span>
+                        </div>
+                        <button class="btn btn--outline btn--sm" id="exportBtn">Export Report</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>Patient Setup</h3>
+                    <div class="card patient-setup-card">
+                        <div class="card__body">
+                            <div class="form-group">
+                                <label class="form-label" for="patientName">Patient ID/Name</label>
+                                <input type="text" class="form-control" id="patientName" placeholder="Patient identifier">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="patientHeight">Height (cm)</label>
+                                <input type="number" class="form-control" id="patientHeight" placeholder="170">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="patientSex">Sex</label>
+                                <select class="form-control" id="patientSex">
+                                    <option value="">Select</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="diagnosis">Diagnosis</label>
+                                <select class="form-control" id="diagnosis">
+                                    <option value="">Select diagnosis</option>
+                                    <option value="ARDS">ARDS</option>
+                                    <option value="COPD">COPD</option>
+                                    <option value="Pneumonia">Pneumonia</option>
+                                    <option value="Post-operative">Post-operative</option>
+                                    <option value="Sepsis">Sepsis</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <button class="btn btn--primary btn--sm btn--full-width" id="setupPatient">Setup Patient</button>
+                            <div class="patient-summary" id="patientSummary" style="display: none;">
+                                <div class="parameter-item">
+                                    <span class="parameter-label">PBW</span>
+                                    <span class="parameter-value" id="calculatedPBW">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Quick Actions</h3>
+                    <button class="btn btn--primary btn--sm btn--full-width mb-8" id="analyzeParametersBtn">Analyze Current Settings</button>
+                    <button class="btn btn--outline btn--sm btn--full-width mb-8" id="emergencyBtn">Emergency Protocol</button>
+                    <button class="btn btn--outline btn--sm btn--full-width" id="clearAllBtn">Clear All Data</button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Navigation Tabs -->
+                <nav class="tab-nav">
+                    <button class="tab-button active" data-tab="input">Parameter Input</button>
+                    <button class="tab-button" data-tab="analysis">Analysis & Recommendations</button>
+                    <button class="tab-button" data-tab="abg">ABG Analysis</button>
+                    <button class="tab-button" data-tab="monitoring">Advanced Monitoring</button>
+                </nav>
+
+                <!-- Parameter Input Tab -->
+                <div class="tab-content active" id="input">
+                    <div class="input-container">
+                        <!-- Current Ventilator Settings -->
+                        <div class="card ventilator-settings-card">
+                            <div class="card__header">
+                                <h3>Current Ventilator Settings</h3>
+                                <p class="text-secondary">Enter your current ventilator settings as displayed</p>
+                            </div>
+                            <div class="card__body">
+                                <div class="input-grid">
+                                    <div class="form-group">
+                                        <label class="form-label" for="ventMode">Ventilator Mode</label>
+                                        <select class="form-control" id="ventMode">
+                                            <option value="">Select mode</option>
+                                            <option value="VCV">Volume Control (VCV)</option>
+                                            <option value="PCV">Pressure Control (PCV)</option>
+                                            <option value="PSV">Pressure Support (PSV)</option>
+                                            <option value="PC-PSV">PC-PSV</option>
+                                            <option value="SIMV">SIMV</option>
+                                            <option value="APRV">APRV</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="setTidalVolume">Set Tidal Volume (mL)</label>
+                                        <input type="number" class="form-control" id="setTidalVolume" placeholder="500">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="setRespiratoryRate">Set Respiratory Rate (bpm)</label>
+                                        <input type="number" class="form-control" id="setRespiratoryRate" placeholder="16">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="setPeep">Set PEEP (cmH2O)</label>
+                                        <input type="number" class="form-control" id="setPeep" placeholder="5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="setFio2">Set FiO2 (%)</label>
+                                        <input type="number" class="form-control" id="setFio2" placeholder="40">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="setInspPressure">Set Insp. Pressure (cmH2O)</label>
+                                        <input type="number" class="form-control" id="setInspPressure" placeholder="20">
+                                        <small class="form-help">For PCV/PSV modes</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="setInspTime">Set Insp. Time (sec)</label>
+                                        <input type="number" step="0.1" class="form-control" id="setInspTime" placeholder="1.0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="setInspFlow">Set Insp. Flow (L/min)</label>
+                                        <input type="number" class="form-control" id="setInspFlow" placeholder="60">
+                                        <small class="form-help">For VCV mode</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Measured Parameters -->
+                        <div class="card measured-parameters-card">
+                            <div class="card__header">
+                                <h3>Current Measured Parameters</h3>
+                                <p class="text-secondary">Enter current readings from your ventilator display</p>
+                            </div>
+                            <div class="card__body">
+                                <div class="input-grid">
+                                    <div class="form-group">
+                                        <label class="form-label" for="measuredTidalVolume">Measured VTe (mL)</label>
+                                        <input type="number" class="form-control" id="measuredTidalVolume" placeholder="485">
+                                        <small class="form-help">Expiratory tidal volume</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="measuredRate">Total Rate (bpm)</label>
+                                        <input type="number" class="form-control" id="measuredRate" placeholder="18">
+                                        <small class="form-help">Including spontaneous breaths</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="peakPressure">Peak Pressure (cmH2O)</label>
+                                        <input type="number" class="form-control" id="peakPressure" placeholder="28">
+                                        <small class="form-help">PIP from display</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="plateauPressure">Plateau Pressure (cmH2O)</label>
+                                        <input type="number" class="form-control" id="plateauPressure" placeholder="22">
+                                        <small class="form-help">From inspiratory hold</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="meanPressure">Mean Airway Pressure (cmH2O)</label>
+                                        <input type="number" class="form-control" id="meanPressure" placeholder="12">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="autoPeep">Auto-PEEP (cmH2O)</label>
+                                        <input type="number" step="0.1" class="form-control" id="autoPeep" placeholder="2.1">
+                                        <small class="form-help">From expiratory hold</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="minuteVentilation">Minute Ventilation (L/min)</label>
+                                        <input type="number" step="0.1" class="form-control" id="minuteVentilation" placeholder="8.7">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="leakPercentage">Leak Percentage (%)</label>
+                                        <input type="number" step="0.1" class="form-control" id="leakPercentage" placeholder="3.2">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="compliance">Compliance (mL/cmH2O)</label>
+                                        <input type="number" class="form-control" id="compliance" placeholder="36">
+                                        <small class="form-help">If available on ventilator</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="resistance">Resistance (cmH2O/L/sec)</label>
+                                        <input type="number" step="0.1" class="form-control" id="resistance" placeholder="12">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Patient Physiology -->
+                        <div class="card physiology-card">
+                            <div class="card__header">
+                                <h3>Current Patient Physiology</h3>
+                                <p class="text-secondary">Enter current vital signs and monitoring data</p>
+                            </div>
+                            <div class="card__body">
+                                <div class="input-grid">
+                                    <div class="form-group">
+                                        <label class="form-label" for="spo2">SpO2 (%)</label>
+                                        <input type="number" class="form-control" id="spo2" placeholder="95">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="heartRate">Heart Rate (bpm)</label>
+                                        <input type="number" class="form-control" id="heartRate" placeholder="85">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="systolicBp">Systolic BP (mmHg)</label>
+                                        <input type="number" class="form-control" id="systolicBp" placeholder="120">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="diastolicBp">Diastolic BP (mmHg)</label>
+                                        <input type="number" class="form-control" id="diastolicBp" placeholder="80">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="temperature">Temperature (°C)</label>
+                                        <input type="number" step="0.1" class="form-control" id="temperature" placeholder="37.2">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis & Recommendations Tab -->
+                <div class="tab-content" id="analysis">
+                    <div class="analysis-container">
+                        <!-- Safety Alerts -->
+                        <div class="card alerts-card">
+                            <div class="card__header">
+                                <h3>🚨 Safety Alerts</h3>
+                            </div>
+                            <div class="card__body">
+                                <div id="safetyAlerts">
+                                    <div class="empty-state">
+                                        <p>Enter patient parameters to see safety analysis</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Calculated Parameters -->
+                        <div class="card calculations-card">
+                            <div class="card__header">
+                                <h3>📊 Calculated Parameters</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="calculation-grid">
+                                    <div class="calculation-item">
+                                        <span class="calculation-label">Driving Pressure</span>
+                                        <span class="calculation-value" id="calcDrivingPressure">--</span>
+                                        <span class="calculation-unit">cmH2O</span>
+                                    </div>
+                                    <div class="calculation-item">
+                                        <span class="calculation-label">VT/PBW Ratio</span>
+                                        <span class="calculation-value" id="calcVTPBW">--</span>
+                                        <span class="calculation-unit">mL/kg</span>
+                                    </div>
+                                    <div class="calculation-item">
+                                        <span class="calculation-label">I:E Ratio</span>
+                                        <span class="calculation-value" id="calcIERatio">--</span>
+                                        <span class="calculation-unit"></span>
+                                    </div>
+                                    <div class="calculation-item">
+                                        <span class="calculation-label">Dynamic Compliance</span>
+                                        <span class="calculation-value" id="calcDynamicCompliance">--</span>
+                                        <span class="calculation-unit">mL/cmH2O</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Evidence-Based Recommendations -->
+                        <div class="card recommendations-card">
+                            <div class="card__header">
+                                <h3>💡 Evidence-Based Recommendations</h3>
+                                <p class="text-secondary">Prioritized recommendations based on current parameters</p>
+                            </div>
+                            <div class="card__body">
+                                <div id="recommendationsList">
+                                    <div class="empty-state">
+                                        <p>Complete parameter input and click "Analyze Current Settings" for personalized recommendations</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step-by-Step Protocol -->
+                        <div class="card protocol-card">
+                            <div class="card__header">
+                                <h3>📋 Step-by-Step Protocol</h3>
+                                <p class="text-secondary">Detailed instructions for implementing changes</p>
+                            </div>
+                            <div class="card__body">
+                                <div id="protocolSteps">
+                                    <div class="empty-state">
+                                        <p>Protocol steps will appear here based on your specific recommendations</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABG Analysis Tab -->
+                <div class="tab-content" id="abg">
+                    <div class="abg-container">
+                        <div class="abg-layout">
+                            <!-- ABG Input Panel -->
+                            <div class="card abg-input-card">
+                                <div class="card__header">
+                                    <h3>Latest ABG Results</h3>
+                                    <p class="text-secondary">Enter your most recent arterial blood gas values</p>
+                                </div>
+                                <div class="card__body">
+                                    <div class="abg-input-grid">
+                                        <div class="form-group">
+                                            <label class="form-label" for="abgPH">pH</label>
+                                            <input type="number" step="0.01" class="form-control" id="abgPH" placeholder="7.40">
+                                            <small class="form-help">Normal: 7.35-7.45</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="abgPCO2">PaCO2 (mmHg)</label>
+                                            <input type="number" step="0.1" class="form-control" id="abgPCO2" placeholder="40">
+                                            <small class="form-help">Normal: 35-45 mmHg</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="abgPO2">PaO2 (mmHg)</label>
+                                            <input type="number" step="0.1" class="form-control" id="abgPO2" placeholder="90">
+                                            <small class="form-help">Normal: 80-100 mmHg</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="abgHCO3">HCO3 (mEq/L)</label>
+                                            <input type="number" step="0.1" class="form-control" id="abgHCO3" placeholder="24">
+                                            <small class="form-help">Normal: 22-26 mEq/L</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="abgBE">Base Excess (mEq/L)</label>
+                                            <input type="number" step="0.1" class="form-control" id="abgBE" placeholder="0">
+                                            <small class="form-help">Normal: -2 to +2 mEq/L</small>
+                                        </div>
+                                    </div>
+                                    <div class="abg-actions">
+                                        <button class="btn btn--primary btn--full-width" id="analyzeAbgBtn">Analyze ABG</button>
+                                        <button class="btn btn--outline btn--full-width mt-8" id="clearAbgBtn">Clear Results</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ABG Results Panel -->
+                            <div class="card abg-results-card">
+                                <div class="card__header">
+                                    <h3>ABG Interpretation</h3>
+                                </div>
+                                <div class="card__body">
+                                    <div id="abgResultsContent">
+                                        <div class="empty-state">
+                                            <p>Enter ABG values and click "Analyze ABG" to see interpretation and ventilator recommendations</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Monitoring Tab -->
+                <div class="tab-content" id="monitoring">
+                    <div class="monitoring-container">
+                        <div class="card troubleshooting-card">
+                            <div class="card__header">
+                                <h3>🔧 Troubleshooting Assistant</h3>
+                                <p class="text-secondary">What's wrong with my patient? Diagnostic help based on your parameters</p>
+                            </div>
+                            <div class="card__body">
+                                <div id="troubleshootingContent">
+                                    <div class="empty-state">
+                                        <p>Enter ventilator and physiological parameters to get diagnostic suggestions</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card weaning-card">
+                            <div class="card__header">
+                                <h3>🌱 Weaning Readiness Assessment</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="weaning-criteria-grid">
+                                    <div class="weaning-criterion">
+                                        <input type="checkbox" id="weaning1">
+                                        <label for="weaning1">FiO2 ≤ 50%</label>
+                                    </div>
+                                    <div class="weaning-criterion">
+                                        <input type="checkbox" id="weaning2">
+                                        <label for="weaning2">PEEP ≤ 8 cmH2O</label>
+                                    </div>
+                                    <div class="weaning-criterion">
+                                        <input type="checkbox" id="weaning3">
+                                        <label for="weaning3">pH > 7.32</label>
+                                    </div>
+                                    <div class="weaning-criterion">
+                                        <input type="checkbox" id="weaning4">
+                                        <label for="weaning4">Hemodynamically stable</label>
+                                    </div>
+                                    <div class="weaning-criterion">
+                                        <input type="checkbox" id="weaning5">
+                                        <label for="weaning5">Alert and cooperative</label>
+                                    </div>
+                                    <div class="weaning-criterion">
+                                        <input type="checkbox" id="weaning6">
+                                        <label for="weaning6">Adequate cough</label>
+                                    </div>
+                                    <div class="weaning-criterion">
+                                        <input type="checkbox" id="weaning7">
+                                        <label for="weaning7">No high-dose vasopressors</label>
+                                    </div>
+                                    <div class="weaning-criterion">
+                                        <input type="checkbox" id="weaning8">
+                                        <label for="weaning8">Underlying condition improving</label>
+                                    </div>
+                                </div>
+                                <button class="btn btn--primary btn--full-width mt-16" id="assessWeaningBtn">Assess Weaning Readiness</button>
+                                <div id="weaningResult" class="weaning-result" style="display: none;">
+                                    <div class="result-summary">
+                                        <span class="result-label">Weaning Score:</span>
+                                        <span class="result-value" id="weaningScore">--</span>
+                                    </div>
+                                    <div class="result-recommendation" id="weaningRecommendation"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card quick-calc-card">
+                            <div class="card__header">
+                                <h3>⚡ Quick Calculators</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="calc-grid">
+                                    <button class="btn btn--outline btn--sm" id="calcPBWBtn">Calculate IBW/PBW</button>
+                                    <button class="btn btn--outline btn--sm" id="calcRSBIBtn">RSBI Calculator</button>
+                                    <button class="btn btn--outline btn--sm" id="calcAAGradBtn">A-a Gradient</button>
+                                    <button class="btn btn--outline btn--sm" id="calcOIBtn">Oxygenation Index</button>
+                                </div>
+                                <div id="calcResults" class="calc-results" style="display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Emergency Protocol Modal -->
+        <div class="modal hidden" id="emergencyModal">
+            <div class="modal-overlay" id="emergencyOverlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🚨 Emergency Ventilator Protocol</h3>
+                    <button class="modal-close" id="closeEmergencyModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="emergency-steps">
+                        <div class="emergency-step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Immediate Assessment</h4>
+                                <ul>
+                                    <li>Verify patient responsiveness and vital signs</li>
+                                    <li>Check ventilator circuit connections</li>
+                                    <li>Assess chest rise and breath sounds</li>
+                                    <li>Confirm ETT position and patency</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="emergency-step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Ventilator Troubleshooting</h4>
+                                <ul>
+                                    <li>Switch to manual bag ventilation if needed</li>
+                                    <li>Check for circuit disconnection or obstruction</li>
+                                    <li>Verify power supply and gas connections</li>
+                                    <li>Reset ventilator if necessary</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="emergency-step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Immediate Parameter Adjustment</h4>
+                                <ul>
+                                    <li>Increase FiO2 to 100% if hypoxemic</li>
+                                    <li>Reduce PEEP if hypotensive</li>
+                                    <li>Switch to pressure control if high pressures</li>
+                                    <li>Call for help and prepare for intubation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn--error btn--full-width" id="acknowledgeEmergency">Emergency Protocol Acknowledged</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

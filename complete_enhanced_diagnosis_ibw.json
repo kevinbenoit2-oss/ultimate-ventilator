@@ -1,0 +1,225 @@
+{
+  "diagnoses": {
+    "ARDS": {
+      "description": "Acute Respiratory Distress Syndrome",
+      "settings": {
+        "tidal_volume": "4-6 mL/kg PBW",
+        "peep_strategy": "Higher PEEP (10-15 cmH2O), recruitment maneuvers",
+        "plateau_pressure": "<30 cmH2O",
+        "driving_pressure": "<15 cmH2O",
+        "fio2": "Target SpO2 88-95%",
+        "mode_preference": "Pressure Control or APRV",
+        "ie_ratio": "1:1 to 1:1.5 (inverse ratio ventilation)"
+      },
+      "gender_considerations": {
+        "female": "Lower absolute lung volumes, may require more careful PEEP titration, consider pregnancy if reproductive age",
+        "male": "Higher risk of barotrauma, monitor plateau pressures closely, higher mortality risk"
+      },
+      "monitoring_priorities": [
+        "driving_pressure",
+        "plateau_pressure",
+        "oxygenation_index",
+        "compliance"
+      ]
+    },
+    "COPD": {
+      "description": "Chronic Obstructive Pulmonary Disease",
+      "settings": {
+        "tidal_volume": "6-8 mL/kg PBW",
+        "respiratory_rate": "12-16 bpm",
+        "inspiratory_flow": "80-100 L/min",
+        "ie_ratio": "1:3 to 1:5 (prolonged expiration)",
+        "peep": "3-8 cmH2O, monitor auto-PEEP carefully",
+        "strategy": "Permissive hypercapnia, avoid respiratory alkalosis"
+      },
+      "gender_considerations": {
+        "female": "Higher oxygen cost of breathing, monitor work of breathing closely",
+        "male": "Higher risk of dynamic hyperinflation, longer expiratory times needed"
+      },
+      "monitoring_priorities": [
+        "auto_peep",
+        "dynamic_hyperinflation",
+        "ph_trend",
+        "co2_tolerance"
+      ]
+    },
+    "Pneumonia": {
+      "description": "Community-Acquired or Hospital-Acquired Pneumonia",
+      "settings": {
+        "tidal_volume": "6-8 mL/kg PBW",
+        "peep": "5-10 cmH2O based on oxygenation needs",
+        "fio2": "Target SpO2 94-98%",
+        "mode_preference": "Volume Control or Pressure Control",
+        "respiratory_rate": "16-24 bpm",
+        "plateau_pressure": "<30 cmH2O"
+      },
+      "subtypes": {
+        "community_acquired": {
+          "organisms": [
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Atypical pathogens"
+          ],
+          "ventilation_duration": "Usually 3-7 days",
+          "weaning_considerations": "Generally good response to treatment"
+        },
+        "hospital_acquired": {
+          "organisms": [
+            "Gram-negative bacteria",
+            "MRSA",
+            "Pseudomonas"
+          ],
+          "ventilation_duration": "Often 7-14 days or longer",
+          "weaning_considerations": "May require longer ventilation, watch for VAP"
+        },
+        "ventilator_associated": {
+          "organisms": [
+            "MDR organisms",
+            "Acinetobacter",
+            "Klebsiella"
+          ],
+          "prevention": "HOB elevation, oral care, SBT protocols",
+          "ventilation_duration": "Variable, often prolonged"
+        }
+      },
+      "gender_considerations": {
+        "female": "More likely to have atypical presentations, cardiac complications, may need careful fluid management",
+        "male": "Higher incidence of severe pneumonia, more likely to require longer ventilation"
+      },
+      "monitoring_priorities": [
+        "oxygenation_trend",
+        "inflammatory_markers",
+        "chest_imaging",
+        "secretion_clearance"
+      ],
+      "weaning_factors": [
+        "Resolution of fever",
+        "Improving chest X-ray",
+        "Adequate oxygenation on low FiO2"
+      ]
+    },
+    "Cardiac_Surgery": {
+      "description": "Post-Cardiac Surgery Patients",
+      "settings": {
+        "tidal_volume": "6-8 mL/kg PBW",
+        "peep": "5-8 cmH2O",
+        "fio2": "Target SpO2 >95%",
+        "mode_preference": "Volume Control initially, then PSV for weaning",
+        "extubation_goal": "Within 6-12 hours post-op when possible"
+      },
+      "gender_considerations": {
+        "female": "Higher risk of prolonged ventilation, more careful hemodynamic monitoring, different pharmacokinetics",
+        "male": "More complex procedures often, higher transfusion requirements"
+      },
+      "monitoring_priorities": [
+        "hemodynamics",
+        "chest_tube_output",
+        "cardiac_rhythm",
+        "neurological_status"
+      ]
+    },
+    "Sepsis": {
+      "description": "Sepsis-Induced Respiratory Failure",
+      "settings": {
+        "tidal_volume": "6-8 mL/kg PBW",
+        "peep": "8-12 cmH2O",
+        "fio2": "Target SpO2 88-95%",
+        "mode_preference": "Pressure Control",
+        "fluid_strategy": "Conservative after initial resuscitation"
+      },
+      "gender_considerations": {
+        "female": "Higher risk after certain surgeries, different inflammatory response",
+        "male": "Higher overall mortality risk, more aggressive supportive care often needed"
+      },
+      "monitoring_priorities": [
+        "ards_development",
+        "multi_organ_dysfunction",
+        "fluid_balance",
+        "vasopressor_needs"
+      ]
+    }
+  },
+  "ibw_calculations": {
+    "formulas": {
+      "male_kg": "IBW (kg) = 50 + 0.91 \u00d7 (height_cm - 152.4)",
+      "female_kg": "IBW (kg) = 45.5 + 0.91 \u00d7 (height_cm - 152.4)",
+      "male_lb": "IBW (lb) = 106 + 6 \u00d7 (height_inches - 60)",
+      "female_lb": "IBW (lb) = 100 + 5 \u00d7 (height_inches - 60)"
+    },
+    "adjustments": {
+      "obesity": "For BMI >30, use adjusted body weight: ABW = IBW + 0.4 \u00d7 (actual_weight - IBW)",
+      "underweight": "For BMI <18.5, consider using actual body weight if significantly less than IBW",
+      "amputations": "Adjust for missing limbs: arm = 6.5% body weight, leg = 18.6% body weight"
+    },
+    "pediatric": {
+      "age_ranges": {
+        "0-12_months": "Weight-based only, no height adjustment needed",
+        "1-10_years": "IBW (kg) = (age_years \u00d7 2) + 10",
+        ">10_years": "Use adult formulas if height >152.4 cm"
+      }
+    },
+    "clinical_significance": {
+      "tidal_volume": "Always use PBW for tidal volume calculations to prevent VILI",
+      "drug_dosing": "Some medications use IBW, others use actual weight",
+      "peep_titration": "Larger patients may need higher PEEP for same transpulmonary pressure"
+    }
+  },
+  "gender_physiology": {
+    "anatomical_differences": {
+      "female": {
+        "airway_size": "Smaller tracheal diameter (average 14-16mm vs 17-19mm male)",
+        "lung_volumes": {
+          "tidal_volume": "~15% smaller absolute volumes",
+          "functional_residual_capacity": "Lower FRC, higher closing capacity",
+          "vital_capacity": "Lower absolute VC but similar when adjusted for height"
+        },
+        "chest_wall": "Similar compliance to males, greater ribcage contribution to breathing",
+        "diaphragm": "Relatively smaller diaphragmatic contribution"
+      },
+      "male": {
+        "airway_size": "Larger tracheal diameter, but higher resistance due to length",
+        "lung_volumes": {
+          "tidal_volume": "Higher absolute volumes",
+          "functional_residual_capacity": "Higher FRC, lower closing capacity",
+          "vital_capacity": "Higher absolute values"
+        },
+        "chest_wall": "Greater diaphragmatic contribution to breathing",
+        "pharyngeal": "Higher pharyngeal resistance, increased OSA risk"
+      }
+    },
+    "mechanical_ventilation_implications": {
+      "female": {
+        "ventilator_settings": "May need higher flows due to smaller airways and higher resistance",
+        "weaning": "May have different weaning patterns due to respiratory muscle differences",
+        "complications": "Lower risk of barotrauma due to smaller lung volumes",
+        "special_considerations": "Pregnancy status affects all ventilation parameters significantly"
+      },
+      "male": {
+        "ventilator_settings": "Higher risk of auto-PEEP in obstructive disease",
+        "weaning": "May have higher respiratory drive, different sedation needs",
+        "complications": "Higher risk of barotrauma and ventilator-associated pneumonia",
+        "mortality": "Generally higher mortality rates in critical illness"
+      }
+    }
+  },
+  "patient_assessment": {
+    "required_fields": [
+      "name",
+      "age",
+      "sex",
+      "height",
+      "weight",
+      "diagnosis"
+    ],
+    "calculated_fields": [
+      "ibw",
+      "pbw",
+      "bmi",
+      "abw_if_obese"
+    ],
+    "clinical_correlations": [
+      "height_weight_ratio",
+      "body_habitus_ventilation_impact"
+    ]
+  }
+}
